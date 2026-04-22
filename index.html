@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z X D 👾</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-page" class="page">
+        <div class="container">
+            <h2>LOGIN Z X D</h2>
+            <input type="text" id="login-user" placeholder="Username">
+            <input type="password" id="login-pass" placeholder="Password">
+            <button onclick="handleLogin()" class="btn-neon">LOGIN</button>
+            <p class="subtitle">Belum punya akun? <span onclick="showPage('register-page')">Register</span></p>
+        </div>
+    </div>
+
+    <div id="register-page" class="page" style="display:none;">
+        <div class="container">
+            <h2>REGISTER Z X D</h2>
+            <input type="text" id="reg-user" placeholder="Username">
+            <input type="password" id="reg-pass" placeholder="Password">
+            <button onclick="handleRegister()" class="btn-neon">REGISTER</button>
+            <p class="subtitle">Sudah punya akun? <span onclick="showPage('login-page')">Login</span></p>
+        </div>
+    </div>
+
+    <div id="main-page" class="page" style="display:none;">
+        <header>
+            <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+            <h1 class="title-cyan">Z X D</h1>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Cari di Google...">
+            <button onclick="execSearch()">🔍</button>
+        </div>
+
+        <div id="web-viewer">
+            <iframe id="google-frame" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <div id="menu-page" class="page" style="display:none;">
+        <div class="container menu-content">
+            <h2 class="title-cyan">Selamat datang di Menu Z X D👾</h2>
+            <div class="status-card">
+                <p>🏡 <b>Main menu:</b></p>
+                <p>Status user: <span id="display-user"></span></p>
+                <p>👑 ROLE: <span id="display-role" class="gold-text"></span></p>
+                <hr>
+                <p><b>Status Gbot:</b></p>
+                <p>💓 Lust Meter: <span id="lust-val">0</span>%</p>
+                <p>Tingkat bot: <span id="bot-lv">Orang Biasa</span></p>
+                <p>Hubungan: <span id="bot-rel">Bukan siapa-siapa</span></p>
+                <p>❤️‍🔥 Love meter: <span id="love-val">0</span>%</p>
+            </div>
+
+            <div class="menu-list">
+                <p>1. 📖 Cerita Rp</p>
+                <div id="owner-menu" style="display:none;">
+                    <p>2. 🎛️ Menu bot Settings</p>
+                    <p>3. Owner option</p>
+                </div>
+            </div>
+            <input type="text" id="menu-choice" placeholder="Ketik nomor menu (cth: 1)">
+            <button onclick="processMenu()" class="btn-neon">Pilih</button>
+            <button onclick="showPage('main-page')" class="btn-neon">Kembali</button>
+        </div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <span class="close-btn" onclick="toggleSidebar()">X</span>
+        </div>
+        <div class="sidebar-item" onclick="showPage('main-page'); toggleSidebar()">
+            <span>1. Halaman Utama</span>
+        </div>
+        <div class="sidebar-item" onclick="showPage('menu-page'); toggleSidebar()">
+            <span>2. Halaman Menu</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
